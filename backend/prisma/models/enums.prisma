@@ -1,0 +1,25 @@
+enum Role {
+  ADMIN
+  MANAGER
+  EMPLOYEE
+
+  @@map("roles")
+}
+
+enum TaskStatus {
+  NEW
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+
+  @@map("task_statuses")
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+
+  @@map("task_priorities")
+}

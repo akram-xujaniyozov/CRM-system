@@ -1,0 +1,14 @@
+model LoginAttempt {
+  id String @id @default(uuid()) @db.Uuid
+
+  email          String    @unique @db.VarChar(255)
+  failedAttempts Int       @default(0) @map("failed_attempts")
+  lockedUntil    DateTime? @map("locked_until") @db.Timestamptz(3)
+  lastFailedAt   DateTime? @map("last_failed_at") @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([lockedUntil])
+  @@map("login_attempts")
+}

@@ -1,0 +1,28 @@
+model Client {
+  id          String  @id @default(uuid()) @db.Uuid
+  fullName    String  @map("full_name") @db.VarChar(200)
+  companyName String? @map("company_name") @db.VarChar(200)
+  phone       String  @db.VarChar(30)
+  email       String? @db.VarChar(255)
+  address     String? @db.Text
+  description String? @db.Text
+
+  // Current owner
+  ownerId String @map("owner_id") @db.Uuid
+  owner   User   @relation("ClientOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+
+  // Original creator
+  createdById String @map("created_by_id") @db.Uuid
+  createdBy   User   @relation("ClientCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  tasks Task[]
+
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([ownerId, deletedAt])
+  @@index([createdById])
+  @@index([ownerId, phone, deletedAt])
+  @@map("clients")
+}
