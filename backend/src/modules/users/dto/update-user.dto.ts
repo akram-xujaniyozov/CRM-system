@@ -1,29 +1,9 @@
-import {
-  IsIn,
-  IsOptional,
-  IsString,
-  MaxLength,
-  MinLength,
-} from 'class-validator';
+import { PartialType } from '@nestjs/mapped-types';
+import { IsIn, IsOptional } from 'class-validator';
 
-export class UpdateUserDto {
-  @IsOptional()
-  @IsString()
-  @MinLength(2)
-  @MaxLength(100)
-  firstName?: string;
+import { CreateUserDto } from './create-user.dto.js';
 
-  @IsOptional()
-  @IsString()
-  @MinLength(2)
-  @MaxLength(100)
-  lastName?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(20)
-  phone?: string;
-
+export class UpdateUserDto extends PartialType(CreateUserDto) {
   @IsOptional()
   @IsIn(['ADMIN', 'MANAGER', 'EMPLOYEE'])
   role?: 'ADMIN' | 'MANAGER' | 'EMPLOYEE';
