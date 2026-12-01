@@ -18,6 +18,7 @@ import { TasksModule } from './modules/tasks/tasks.module.js';
     ClientsModule,
     UsersModule,
     TasksModule,
+    ClientsModule,
     CommentsModule,
     DashboardModule,
   ],
