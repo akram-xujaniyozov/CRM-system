@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import type { PasswordInputTokens } from './PasswordInput.types'
 
 export const passwordInputTokens: PasswordInputTokens = {

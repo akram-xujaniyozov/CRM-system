@@ -1,8 +1,11 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 export * from './AvatarGroup'
 export * from './Dropdown'
 export * from './InputGroup'
 export * from './PasswordInput'
 export * from './SidebarGroup'
+export * from './PasswordModal'
+export * from './Table'
+export * from './Pagination'
+export * from './RowAction'
+export * from './FilterDropdown'
+export * from './ComfirmDialog'

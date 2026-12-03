@@ -1,22 +1,20 @@
-import { type ReactNode, Suspense } from "react";
-import {
-  createBrowserRouter,
-  Navigate,
-  RouterProvider,
-} from "react-router-dom";
+import { type ReactNode, Suspense } from 'react'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 
-import { ProtectedRoute } from "./ProtectedRoute";
-import { PublicRoute } from "./PublicRoute";
+import { MainLayout } from '@/app/layout'
+import { LoginPage, ProfilePage } from '@/modules/auth'
+import { ClientsPage, ClientPage } from '@/modules/clients'
+import { DashboardPage } from '@/modules/dashboard'
+import { TasksPage } from '@/modules/tasks'
+import { UsersPage, UserPage } from '@/modules/users'
+import { ROUTES } from '@/shared/constants'
 
-import { MainLayout } from "@/app/layouts";
-import { LoginPage } from "@/modules/auth/pages";
-import { ProfilePage } from "@/modules/profile/pages";
-
-import { ROUTES } from "@/shared/constants";
+import { ProtectedRoute, PublicRoute } from './RouteGuards'
+import { NuqsProvider } from '../providers'
 
 const withSuspense = (Component: ReactNode) => (
   <Suspense fallback={<div>Loading...</div>}>{Component}</Suspense>
-);
+)
 
 const router = createBrowserRouter([
   {
@@ -31,7 +29,9 @@ const router = createBrowserRouter([
     path: ROUTES.HOME,
     element: (
       <ProtectedRoute>
-        <MainLayout />
+        <NuqsProvider>
+          <MainLayout />
+        </NuqsProvider>
       </ProtectedRoute>
     ),
     children: [
@@ -41,34 +41,39 @@ const router = createBrowserRouter([
       },
       {
         path: ROUTES.DASHBOARD.slice(1),
-        element: <div>Dashboard</div>,
+        element: withSuspense(<DashboardPage />),
       },
       {
         path: ROUTES.USERS.slice(1),
-        element: <div>Users</div>,
+        element: withSuspense(<UsersPage />),
+      },
+      {
+        path: ROUTES.USER_PROFILE.slice(1),
+        element: withSuspense(<UserPage />),
       },
       {
         path: ROUTES.CLIENTS.slice(1),
-        element: <div>Clients</div>,
+        element: withSuspense(<ClientsPage />),
+      },
+      {
+        path: ROUTES.CLIENT_PROFILE.slice(1),
+        element: withSuspense(<ClientPage />),
       },
       {
         path: ROUTES.TASKS.slice(1),
-        element: <div>Tasks</div>,
+        element: withSuspense(<TasksPage />),
       },
-      {
-        path: ROUTES.COMMENTS.slice(1),
-        element: <div>Comments</div>,
-      },
+
       {
         path: ROUTES.PROFILE.slice(1),
         element: withSuspense(<ProfilePage />),
       },
       {
-        path: "*",
+        path: '*',
         element: <div>Not Found</div>,
       },
     ],
   },
-]);
+])
 
-export const AppRouter = () => <RouterProvider router={router} />;
+export const AppRouter = () => <RouterProvider router={router} />

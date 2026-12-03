@@ -1,10 +1,9 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import { forwardRef } from 'react'
+
+import { Input, Label, Typography } from '@/shared/components/ui'
+
 import { inputGroupTokens as tokens } from './InputGroup.tokens'
 import type { InputGroupProps } from './InputGroup.types'
-import { Input, Label, Typography } from '@/shared/components/ui'
 
 export const InputGroup = forwardRef<HTMLInputElement, InputGroupProps>(
   ({ label, status = 'default', message, id, ...props }, ref) => {
@@ -17,6 +16,6 @@ export const InputGroup = forwardRef<HTMLInputElement, InputGroupProps>(
         )}
       </div>
     )
-  }
+  },
 )
 InputGroup.displayName = 'InputGroup'

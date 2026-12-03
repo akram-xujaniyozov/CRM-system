@@ -1,9 +1,7 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
+
 import { cn } from '@/shared/utils/index'
 
 const buttonVariants = cva(
@@ -37,7 +35,7 @@ const buttonVariants = cva(
       variant: 'default',
       size: 'default',
     },
-  }
+  },
 )
 
 export type ButtonProps = {
@@ -55,7 +53,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       />
     )
-  }
+  },
 )
 Button.displayName = 'Button'
 

@@ -1,8 +1,8 @@
-import * as z from "zod";
+import * as z from 'zod'
 
 export const PASSWORD_SCHEMA = z
   .string()
-  .min(8, { message: "Parol kamida 8 ta belgidan iborat bo'lishi kerak" });
+  .min(8, { message: "Parol kamida 8 ta belgidan iborat bo'lishi kerak" })
 // .regex(/[A-Z]/, { message: "Parolda kamida bitta katta harf bo'lishi kerak" })
 // .regex(/[a-z]/, {
 //   message: "Parolda kamida bitta kichik harf bo'lishi kerak",
@@ -15,8 +15,8 @@ export const PASSWORD_SCHEMA = z
 export const EMAIL_SCHEMA = z
   .string()
   .trim()
-  .min(1, "Email manzilini kiriting")
+  .min(1, 'Email manzilini kiriting')
   .regex(
     /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
     "To'g'ri email manzil kiriting",
-  );
+  )

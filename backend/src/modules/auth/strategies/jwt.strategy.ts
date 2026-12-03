@@ -6,6 +6,8 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PrismaService } from '../../../database/prisma.service.js';
 import { JwtPayload } from '../entities/auth.entities.js';
 
+import { getPermissionsByRole } from '../constants/permissions.js';
+
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
@@ -38,6 +40,9 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       throw new UnauthorizedException('Invalid or expired token');
     }
 
-    return user;
+    return {
+      ...user,
+      permissions: getPermissionsByRole(user.role),
+    };
   }
 }

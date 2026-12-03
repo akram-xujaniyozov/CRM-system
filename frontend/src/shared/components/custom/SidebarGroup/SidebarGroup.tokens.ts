@@ -1,11 +1,11 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import type { SidebarGroupTokens } from './SidebarGroup.types'
 
 export const sidebarGroupTokens: SidebarGroupTokens = {
   root: 'overflow-hidden',
-  header: 'bg-neutral-10 flex items-center justify-center gap-1 px-5 py-4',
+  header:
+    'bg-neutral-10 flex h-[calc(4rem-1px)] shrink-0 flex-row items-center gap-2 px-3 py-0',
+  title: 'min-w-0 flex-1 truncate',
+  titleCollapsed: 'text-center',
   logo: 'object-contain transition-all duration-300',
   logoCollapsed: 'w-full h-10',
   logoExpanded: 'w-full h-16',

@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 export * from './button'
 export * from './input'
 export * from './label'
@@ -14,3 +11,5 @@ export * from './dialog'
 export * from './avatar'
 export * from './headline'
 export * from './typography'
+export * from './checkbox'
+export * from './select'

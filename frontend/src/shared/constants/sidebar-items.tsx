@@ -1,27 +1,32 @@
-import { LayoutDashboard, Users, Contact, ClipboardList } from "lucide-react";
+import { LayoutDashboard, Users, Contact, ClipboardList } from 'lucide-react'
 
-import { ROUTES } from "./routes";
-import type { SidebarItemsType } from "@/shared/types";
+import type { SidebarItemsType } from '@/shared/types'
+
+import { ROUTES } from './routes'
 
 export const sidebarList: SidebarItemsType[] = [
   {
-    title: "Dashboard",
+    title: 'Dashboard',
     path: ROUTES.DASHBOARD,
     icon: <LayoutDashboard className="size-[18px]" />,
+    permission: 'dashboard:view',
   },
   {
-    title: "Mijozlar",
+    title: 'Mijozlar',
     path: ROUTES.CLIENTS,
     icon: <Contact className="size-[18px]" />,
+    permission: 'clients:view',
   },
   {
-    title: "Vazifalar",
+    title: 'Vazifalar',
     path: ROUTES.TASKS,
     icon: <ClipboardList className="size-[18px]" />,
+    permission: 'tasks:view',
   },
   {
-    title: "Foydalanuvchilar",
+    title: 'Foydalanuvchilar',
     path: ROUTES.USERS,
     icon: <Users className="size-[18px]" />,
+    permission: 'users:view',
   },
-];
+]

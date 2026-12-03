@@ -1,18 +1,16 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import {
   useMutation,
   useQuery,
   type UseQueryResult,
 } from '@tanstack/react-query'
 import type { AxiosError } from 'axios'
+
 import { API, type EditData, type EnabledQuery } from '@/shared/lib/api'
 
 export const useGet = <T>(
-  key: [string] | [string, string | Record<string, string>],
+  key: readonly [string] | readonly [string, string | Record<string, string>],
   url: string,
-  options?: EnabledQuery
+  options?: EnabledQuery,
 ): UseQueryResult<T> => {
   const params = new URLSearchParams(key[1] ?? '')
   return useQuery<T>({
@@ -27,9 +25,9 @@ export const useGet = <T>(
 }
 
 export const useGetOne = <T>(
-  key: [string, string] | [string, string, string],
+  key: readonly [string, string] | readonly [string, string, string],
   url: string,
-  enabled?: boolean
+  enabled?: boolean,
 ): UseQueryResult<T> => {
   const isEnabled = enabled ?? !!url
   const params = new URLSearchParams(key[2] ?? '')
@@ -44,12 +42,12 @@ export const useGetOne = <T>(
 }
 
 export const useGetSelect = <T, R, U = Error>(
-  key: [string] | [string, string | Record<string, string>],
+  key: readonly [string] | readonly [string, string | Record<string, string>],
   url: string,
   selectFn: (data: T) => R,
   params?: Record<string, string>,
   enabled?: boolean,
-  staleTime?: number
+  staleTime?: number,
 ): UseQueryResult<R> => {
   const isEnabled = enabled ?? !!url
   const get = async (): Promise<T> => {
@@ -70,6 +68,15 @@ export const useCreate = <T, U, V = Error>(url: string) => {
   return useMutation<U, AxiosError<V>, T>({
     mutationFn: async (body: T) => {
       const { data } = await API.post<U>(url, body)
+      return data
+    },
+  })
+}
+
+export const useCreateByUrl = <T, U, V = Error>() => {
+  return useMutation<U, AxiosError<V>, EditData<T>>({
+    mutationFn: async ({ url, item }) => {
+      const { data } = await API.post<U>(url, item)
       return data
     },
   })

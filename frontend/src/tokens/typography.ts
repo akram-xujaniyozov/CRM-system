@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import type { TypographyTokens } from './types'
 
 export const typographyTokens: TypographyTokens = {

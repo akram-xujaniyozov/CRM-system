@@ -1,7 +1,5 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import type { ReactNode } from 'react'
+
 import { cn } from '@/shared/utils/twMerge'
 import { type TypographyTokens, typographyTokens } from '@/tokens'
 

@@ -9,6 +9,7 @@ import {
 } from '../../generated/prisma/client.js';
 
 import { CurrentUser } from '../tasks/tasks.service.js';
+import { getTaskAccessWhere, OPEN_STATUSES } from '../tasks/task.shared.js';
 
 @Injectable()
 export class DashboardService {
@@ -120,6 +121,7 @@ export class DashboardService {
     ]);
 
     return {
+      role: Role.ADMIN,
       users: {
         total: usersByRole.reduce((sum, item) => sum + item._count._all, 0),
         byRole: usersByRole.map((item) => ({
@@ -146,12 +148,7 @@ export class DashboardService {
   }
 
   private async getManagerSummary(user: CurrentUser) {
-    const accessWhere = {
-      deletedAt: null,
-      client: {
-        ownerId: user.id,
-      },
-    };
+    const accessWhere = { deletedAt: null, ...getTaskAccessWhere(user) };
 
     const [
       clientsCount,
@@ -221,6 +218,7 @@ export class DashboardService {
     });
 
     return {
+      role: Role.MANAGER,
       clients: {
         total: clientsCount,
       },
@@ -253,10 +251,7 @@ export class DashboardService {
   }
 
   private async getEmployeeSummary(user: CurrentUser) {
-    const accessWhere = {
-      deletedAt: null,
-      assignedToId: user.id,
-    };
+    const accessWhere = { deletedAt: null, ...getTaskAccessWhere(user) };
 
     const today = this.getTodayStart();
     const tomorrow = this.getNextDay(today);
@@ -310,6 +305,7 @@ export class DashboardService {
       ]);
 
     return {
+      role: Role.EMPLOYEE,
       tasks: {
         byStatus: tasksByStatus.map((item) => ({
           status: item.status,
@@ -324,19 +320,13 @@ export class DashboardService {
   }
 
   async getTasks(user: CurrentUser, type: 'recent' | 'overdue') {
+    const today = this.getTodayStart();
+
     const where = {
       deletedAt: null,
-      ...this.getAccessWhere(user),
-
+      ...getTaskAccessWhere(user),
       ...(type === 'overdue'
-        ? {
-            status: {
-              in: [TaskStatus.NEW, TaskStatus.IN_PROGRESS],
-            },
-            dueDate: {
-              lt: this.getTodayStart(),
-            },
-          }
+        ? { status: { in: [...OPEN_STATUSES] }, dueDate: { lt: today } }
         : {}),
     };
 
@@ -345,19 +335,9 @@ export class DashboardService {
       take: type === 'recent' ? 10 : 100,
       orderBy: type === 'recent' ? { createdAt: 'desc' } : { dueDate: 'asc' },
       include: {
-        client: {
-          select: {
-            id: true,
-            fullName: true,
-          },
-        },
+        client: { select: { id: true, fullName: true } },
         assignedTo: {
-          select: {
-            id: true,
-            firstName: true,
-            lastName: true,
-            isActive: true,
-          },
+          select: { id: true, firstName: true, lastName: true, isActive: true },
         },
       },
     });
@@ -365,9 +345,9 @@ export class DashboardService {
     return tasks.map((task) => ({
       ...task,
       isOverdue:
-        task.dueDate < this.getTodayStart() &&
-        (task.status === TaskStatus.NEW ||
-          task.status === TaskStatus.IN_PROGRESS),
+        task.dueDate !== null &&
+        task.dueDate < today &&
+        OPEN_STATUSES.includes(task.status),
     }));
   }
 }

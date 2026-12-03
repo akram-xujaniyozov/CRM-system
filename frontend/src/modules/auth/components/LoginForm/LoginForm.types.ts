@@ -1,4 +1,4 @@
 export type LoginFormTokens = {
-  form: string;
-  title: string;
-};
+  form: string
+  title: string
+}

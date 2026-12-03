@@ -1,14 +1,12 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
+import { create } from 'axios'
 
-import axios from 'axios'
 import {
   errorInterceptor,
   requestInterceptor,
   responseInterceptor,
 } from './interceptors'
 
-export const API = axios.create({
+export const API = create({
   baseURL: import.meta.env.VITE_BASE_URL,
   timeout: 30_000,
   withCredentials: true,

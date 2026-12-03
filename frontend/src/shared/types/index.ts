@@ -1,7 +1,6 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import type React from 'react'
+
+import type { Permission } from '../config/permissions'
 
 export type SelectOption = {
   label: string
@@ -9,11 +8,7 @@ export type SelectOption = {
 }
 
 export type StatusSelectMessageType =
-  | 'success'
-  | 'danger'
-  | 'warning'
-  | 'info'
-  | 'default'
+  'success' | 'danger' | 'warning' | 'info' | 'default'
 
 export type StatusSelectOptionsType = SelectOption & {
   status?: StatusSelectMessageType
@@ -44,4 +39,10 @@ export type SidebarItemsType = {
   title: string
   path: string
   icon: React.ReactNode
+  permission: Permission
 }
+
+export type TableColumnHandlers<TProps, TKeys extends keyof TProps> = Pick<
+  TProps,
+  TKeys
+>

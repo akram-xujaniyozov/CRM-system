@@ -322,7 +322,7 @@ export class UsersService {
     });
   }
 
-  async resetPassword(id: string) {
+  async resetPassword(id: string, password: string) {
     const user = await this.prisma.user.findUnique({
       where: { id },
       select: { id: true },
@@ -332,8 +332,7 @@ export class UsersService {
       throw new NotFoundException('User not found');
     }
 
-    const temporaryPassword = randomBytes(18).toString('hex');
-    const passwordHash = await hash(temporaryPassword);
+    const passwordHash = await hash(password);
 
     await this.prisma.$transaction(async (tx) => {
       await tx.user.update({
@@ -358,7 +357,6 @@ export class UsersService {
 
     return {
       message: 'Password has been reset successfully',
-      temporaryPassword,
     };
   }
 }

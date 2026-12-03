@@ -1,10 +1,8 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
+import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui'
+import { cn } from '@/shared/utils'
 
 import { avatarGroupTokens as tokens } from './AvatarGroup.tokens'
 import type { AvatarGroupProps } from './AvatarGroup.types'
-import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui'
-import { cn } from '@/shared/utils'
 
 export const AvatarGroup = ({
   src,

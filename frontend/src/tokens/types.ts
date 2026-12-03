@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 export type FontWeight = 400 | 500 | 600 | 700 | 900
 export type FontSize = 8 | 10 | 12 | 14 | 16 | 18
 export type FontWeightClass =

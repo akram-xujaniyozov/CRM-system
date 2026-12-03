@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import { useCallback } from 'react'
 
 type DropdownOption = {
@@ -9,10 +6,10 @@ type DropdownOption = {
 }
 
 export const useOption = (
-  options: DropdownOption[]
+  options: DropdownOption[],
 ): ((value: string) => DropdownOption | undefined) => {
   return useCallback(
     (value: string) => options.find((item) => item.value === value),
-    [options]
+    [options],
   )
 }

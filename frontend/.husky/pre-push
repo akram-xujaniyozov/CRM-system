@@ -1,0 +1,13 @@
+#!/bin/sh
+
+protected_branch="main"
+
+while read local_ref local_sha remote_ref remote_sha
+do
+  if [ "$remote_ref" = "refs/heads/$protected_branch" ]; then
+    echo "❌ [Husky] Direct pushes to '$protected_branch' are disabled. Please use a Pull Request!"
+    exit 1
+  fi
+done
+
+exit 0

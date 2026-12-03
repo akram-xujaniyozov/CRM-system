@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 export type AvatarGroupProps = {
   src?: string
   fallback?: string

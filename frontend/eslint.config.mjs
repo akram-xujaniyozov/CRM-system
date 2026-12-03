@@ -1,46 +1,31 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import eslint from '@eslint/js'
 import importPlugin from 'eslint-plugin-import'
-import licentPlugin from 'eslint-plugin-license-header'
 import prettierPlugin from 'eslint-plugin-prettier/recommended'
 import reactHooksPlugin from 'eslint-plugin-react-hooks'
 import reactRefreshPlugin from 'eslint-plugin-react-refresh'
-import { configs, config } from 'typescript-eslint'
+import { config, configs } from 'typescript-eslint'
 
 export default config(
   {
-    ignores: ['dist', 'lib', 'html'],
+    ignores: ['dist', 'coverage', 'public', '**/*.d.ts'],
   },
   {
+    // Faqat TS fayllar. .mjs/.js konfiglarni Prettier formatlaydi, ESLint emas
+    files: ['**/*.{ts,tsx}'],
     extends: [
-      importPlugin.flatConfigs.recommended,
-      importPlugin.flatConfigs.typescript,
       eslint.configs.recommended,
       ...configs.strict,
       ...configs.stylistic,
-      prettierPlugin,
-      {
-        plugins: {
-          'react-hooks': reactHooksPlugin,
-          'react-refresh': reactRefreshPlugin,
-          'license-header': licentPlugin,
-        },
-        rules: {
-          'react-hooks/exhaustive-deps': 'error',
-          'react-hooks/rules-of-hooks': 'error',
-          'license-header/header': [
-            'error',
-            [
-              '/* Copyright © Matbaa Paper:',
-              '   This deliverable is considered Developed Content. */',
-            ],
-          ],
-        },
-      },
+      importPlugin.flatConfigs.recommended,
+      importPlugin.flatConfigs.typescript,
+      prettierPlugin, // doim oxirida
     ],
+    plugins: {
+      'react-hooks': reactHooksPlugin,
+      'react-refresh': reactRefreshPlugin,
+    },
     settings: {
+      'import/internal-regex': '^@/',
       'import/resolver': {
         typescript: {
           alwaysTryTypes: true,
@@ -49,44 +34,36 @@ export default config(
       },
     },
     rules: {
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'error',
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       '@typescript-eslint/consistent-type-imports': 'error',
-      'no-await-in-loop': 'error',
-      'no-restricted-imports': [
+      '@typescript-eslint/no-unused-vars': [
         'error',
-        {
-          paths: [],
-          patterns: [
-            {
-              group: ['src/organisms/*'],
-              message:
-                'Organisms should not import components from lower layers directly. Use abstraction where needed.',
-            },
-          ],
-        },
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
-      'no-unused-expressions': 'error',
-      'prefer-destructuring': [
+      '@typescript-eslint/no-empty-function': [
         'error',
-        {
-          array: false,
-          object: true,
-        },
+        { allow: ['arrowFunctions'] },
       ],
+
+      // Modul topilmasa TypeScript o'zi xabar beradi; alias sozlamasida xato bo'lsa ham ESLint to'lib ketmaydi
+      'import/no-unresolved': 'off',
       'import/order': [
         'error',
         {
           'groups': [
             ['builtin', 'external'],
-            ['internal', 'parent', 'sibling', 'index'],
+            'internal',
+            ['parent', 'sibling', 'index'],
           ],
-          'newlines-between': 'never',
-          'alphabetize': {
-            order: 'asc',
-            caseInsensitive: true,
-          },
+          'newlines-between': 'always',
+          'alphabetize': { order: 'asc', caseInsensitive: true },
         },
       ],
+
+      'no-await-in-loop': 'error',
+      'prefer-destructuring': ['error', { array: false, object: true }],
     },
   },
   {
@@ -96,10 +73,10 @@ export default config(
         'error',
         {
           message:
-            'Use named exports instead of default exports for React components.',
+            'React komponentlari uchun default export emas, named export ishlating.',
           selector: 'ExportDefaultDeclaration',
         },
       ],
     },
-  }
+  },
 )

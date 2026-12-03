@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import type { ComponentProps } from 'react'
 
 export type PasswordInputProps = {
