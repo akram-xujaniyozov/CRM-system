@@ -1,18 +1,13 @@
 {
-  "name": "@matbaa-paper-erp/front",
+  "name": "CRM",
   "version": "1.0.2",
-  "description": "Matbaa Paper ERP Front",
+  "description": "Web CRM",
   "type": "module",
   "engines": {
     "node": ">=20.18.0 <21",
     "npm": ">=10.8.2 <11"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Matbaa-Paper-2026/mp-erp-frontend.git"
-  },
   "license": "ISC",
-  "author": "Matbaa Paper <matbaa.paper.it@gmail.com>",
   "scripts": {
     "dev": "vite --host",
     "typecheck": "tsc --noEmit",
@@ -46,7 +41,7 @@
     "@tanstack/react-table": "^8.20.6",
     "axios": "^1.12.2",
     "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
+    "clsx": "^2.1.0",
     "date-fns": "^4.1.0",
     "embla-carousel-react": "^8.5.2",
     "lucide-react": "^1.24.0",
