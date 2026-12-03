@@ -7,14 +7,16 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
-import { AuthGuard } from '@nestjs/passport';
 import type { Request, Response } from 'express';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
 import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { ChangePasswordDto } from './dto/change-password.dto.js';
-import type { AuthenticatedRequest } from './entities/auth.entities.js';
+import type {
+  AuthenticatedRequest,
+  AuthUser,
+} from './entities/auth.entities.js';
 
 @Controller('auth')
 export class AuthController {
@@ -86,20 +88,28 @@ export class AuthController {
 
   @Get('me')
   @UseGuards(JwtAuthGuard)
-  me(@CurrentUser() request: AuthenticatedRequest) {
-    return request.user;
+  me(@CurrentUser() user: AuthUser) {
+    return user;
   }
 
   @Post('change-password')
   @UseGuards(JwtAuthGuard)
-  changePassword(
+  async changePassword(
     @Req() request: AuthenticatedRequest,
     @Body() dto: ChangePasswordDto,
+    @Res({ passthrough: true }) response: Response,
   ) {
-    return this.authService.changePassword(
+    const result = await this.authService.changePassword(
       request.user.id,
       dto.currentPassword,
       dto.newPassword,
     );
+
+    this.setRefreshCookie(response, result.refreshToken);
+
+    return {
+      message: result.message,
+      accessToken: result.accessToken,
+    };
   }
 }

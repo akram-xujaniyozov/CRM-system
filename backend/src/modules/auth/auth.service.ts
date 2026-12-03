@@ -8,9 +8,10 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { hash, verify } from 'argon2';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { PrismaService } from '../../database/prisma.service.js';
 import { JwtPayload, AuthUser } from './entities/auth.entities.js';
+import { getPermissionsByRole } from './constants/permissions.js';
 
 @Injectable()
 export class AuthService {
@@ -28,10 +29,11 @@ export class AuthService {
     return createHash('sha256').update(token).digest('hex');
   }
 
-  private async createTokens(user: AuthUser) {
-    const payload: JwtPayload = {
+  private async createTokens(user: { id: string; tokenVersion: number }) {
+    const payload = {
       sub: user.id,
       tv: user.tokenVersion,
+      jti: randomUUID(),
     };
 
     const accessToken = await this.jwtService.signAsync(payload, {
@@ -118,7 +120,10 @@ export class AuthService {
       where: { email: normalizedEmail },
     });
 
-    const tokens = await this.createTokens(user);
+    const tokens = await this.createTokens({
+      id: user.id,
+      tokenVersion: user.tokenVersion,
+    });
 
     return {
       ...tokens,
@@ -129,6 +134,7 @@ export class AuthService {
         email: user.email,
         role: user.role,
         mustChangePassword: user.mustChangePassword,
+        permissions: getPermissionsByRole(user.role),
       },
     };
   }
@@ -259,24 +265,32 @@ export class AuthService {
 
     const passwordHash = await hash(newPassword);
 
-    await this.prisma.$transaction([
-      this.prisma.user.update({
+    const updatedUser = await this.prisma.$transaction(async (tx) => {
+      const updated = await tx.user.update({
         where: { id: userId },
         data: {
           passwordHash,
           mustChangePassword: false,
           tokenVersion: { increment: 1 },
         },
-      }),
-      this.prisma.refreshToken.updateMany({
+      });
+
+      await tx.refreshToken.updateMany({
         where: {
           userId,
           revokedAt: null,
         },
         data: { revokedAt: new Date() },
-      }),
-    ]);
+      });
 
-    return { message: 'Password changed successfully' };
+      return updated;
+    });
+
+    const tokens = await this.createTokens(updatedUser);
+
+    return {
+      message: 'Password changed successfully',
+      ...tokens,
+    };
   }
 }

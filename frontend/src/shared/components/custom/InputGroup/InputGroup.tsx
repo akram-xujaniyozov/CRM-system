@@ -1,0 +1,21 @@
+import { forwardRef } from 'react'
+
+import { Input, Label, Typography } from '@/shared/components/ui'
+
+import { inputGroupTokens as tokens } from './InputGroup.tokens'
+import type { InputGroupProps } from './InputGroup.types'
+
+export const InputGroup = forwardRef<HTMLInputElement, InputGroupProps>(
+  ({ label, status = 'default', message, id, ...props }, ref) => {
+    return (
+      <div className={tokens.root}>
+        {label && <Label htmlFor={id}>{label}</Label>}
+        <Input {...props} ref={ref} id={id} status={status} />
+        {message && (
+          <Typography className={tokens.message}>{message}</Typography>
+        )}
+      </div>
+    )
+  },
+)
+InputGroup.displayName = 'InputGroup'
