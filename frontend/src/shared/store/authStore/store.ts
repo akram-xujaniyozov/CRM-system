@@ -1,7 +1,7 @@
-import { create } from "zustand";
-import { persist, createJSONStorage } from "zustand/middleware";
+import { create } from 'zustand'
+import { persist, createJSONStorage } from 'zustand/middleware'
 
-import type { AuthState, AuthUser } from "./types";
+import type { AuthState, AuthUser } from './types'
 
 export const useAuthStore = create<AuthState>()(
   persist(
@@ -33,7 +33,7 @@ export const useAuthStore = create<AuthState>()(
         }),
     }),
     {
-      name: "auth-storage",
+      name: 'auth-storage',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         token: state.token,
@@ -42,4 +42,4 @@ export const useAuthStore = create<AuthState>()(
       }),
     },
   ),
-);
+)

@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import type { AvatarGroupTokens } from './AvatarGroup.types'
 
 export const avatarGroupTokens: AvatarGroupTokens = {

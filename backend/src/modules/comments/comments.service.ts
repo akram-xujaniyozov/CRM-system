@@ -48,7 +48,7 @@ export class CommentsService {
 
     return this.prisma.taskComment.create({
       data: {
-        content: dto.content,
+        comment: dto.comment,
         task: {
           connect: { id: taskId },
         },
@@ -98,7 +98,7 @@ export class CommentsService {
     return this.prisma.taskComment.update({
       where: { id },
       data: {
-        content: dto.content,
+        comment: dto.comment,
       },
     });
   }

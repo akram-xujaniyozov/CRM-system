@@ -1,17 +1,17 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, Controller, type SubmitHandler } from "react-hook-form";
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm, Controller, type SubmitHandler } from 'react-hook-form'
+
+import { InputGroup } from '@/shared/components/custom'
+import { Button, Headline } from '@/shared/components/ui'
+import { getFieldStatus } from '@/shared/utils'
 
 import {
   loginSchema,
   type LoginFormTypes,
   loginFormDefaultValues as defaultValues,
-} from "./LoginForm.schema";
-
-import { loginFormTokens as tokens } from "./LoginForm.tokens";
-import { useLogin } from "../../hooks";
-import { InputGroup } from "@/shared/components/custom";
-import { Button, Headline } from "@/shared/components/ui";
-import { getFieldStatus } from "@/shared/utils";
+} from './LoginForm.schema'
+import { loginFormTokens as tokens } from './LoginForm.tokens'
+import { useLogin } from '../../hooks'
 
 export const LoginForm = () => {
   const {
@@ -21,14 +21,14 @@ export const LoginForm = () => {
   } = useForm<LoginFormTypes>({
     defaultValues,
     resolver: zodResolver(loginSchema),
-    mode: "onChange",
-  });
+    mode: 'onChange',
+  })
 
-  const { login, isPending } = useLogin();
+  const { login, isPending } = useLogin()
 
   const handleOnSubmit: SubmitHandler<LoginFormTypes> = (data) => {
-    login(data);
-  };
+    login(data)
+  }
 
   return (
     <form
@@ -50,7 +50,7 @@ export const LoginForm = () => {
             type="email"
             label="Email"
             placeholder="Email manzilingizni kiriting"
-            status={getFieldStatus("email", {
+            status={getFieldStatus('email', {
               touchedFields,
               dirtyFields,
               errors,
@@ -70,7 +70,7 @@ export const LoginForm = () => {
             type="password"
             label="Parol"
             placeholder="Parolni kiriting"
-            status={getFieldStatus("password", {
+            status={getFieldStatus('password', {
               touchedFields,
               dirtyFields,
               errors,
@@ -89,5 +89,5 @@ export const LoginForm = () => {
         Kirish
       </Button>
     </form>
-  );
-};
+  )
+}

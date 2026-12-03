@@ -1,9 +1,5 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import React from 'react'
-import { dropdownTokens as tokens } from './Dropdown.tokens'
-import type { DropdownItemType, DropdownProps } from './Dropdown.types'
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +16,9 @@ import {
   Typography,
 } from '@/shared/components/ui'
 import { cn } from '@/shared/utils'
+
+import { dropdownTokens as tokens } from './Dropdown.tokens'
+import type { DropdownItemType, DropdownProps } from './Dropdown.types'
 
 const DropdownItem = ({ item }: { item: DropdownItemType }) => {
   if (item.items?.length) {

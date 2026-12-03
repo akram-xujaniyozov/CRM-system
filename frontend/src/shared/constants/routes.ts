@@ -1,11 +1,14 @@
 export const ROUTES = {
-  SIGNIN: "/sign-in",
-  HOME: "/",
+  SIGNIN: '/sign-in',
+  HOME: '/',
 
-  DASHBOARD: "/dashboard",
-  USERS: "/users",
-  CLIENTS: "/clients",
-  TASKS: "/tasks",
-  COMMENTS: "/comments",
-  PROFILE: "/profile",
-} as const;
+  DASHBOARD: '/dashboard',
+  USERS: '/users',
+  USER_PROFILE: '/users/:userId',
+
+  CLIENTS: '/clients',
+  CLIENT_PROFILE: '/clients/:clientId',
+  TASKS: '/tasks',
+  TASK_DETAIL: '/tasks/:taskId',
+  PROFILE: '/profile',
+} as const

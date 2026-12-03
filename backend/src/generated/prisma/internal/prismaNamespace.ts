@@ -1039,7 +1039,7 @@ export const TaskCommentScalarFieldEnum = {
   id: 'id',
   taskId: 'taskId',
   userId: 'userId',
-  content: 'content',
+  comment: 'comment',
   deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

@@ -1,61 +1,62 @@
-import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
+import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
 
-import { API } from "../axios";
-import { ROUTES, URLS } from "@/shared/constants";
-import { useAuthStore } from "@/shared/store";
+import { ROUTES, URLS } from '@/shared/constants'
+import { useAuthStore } from '@/shared/store'
+
+import { API } from '../axios'
 
 type RetryRequestConfig = InternalAxiosRequestConfig & {
-  _retry?: boolean;
-};
+  _retry?: boolean
+}
 
-let isRefreshing = false;
+let isRefreshing = false
 
 let failedQueue: {
-  resolve: (token: string) => void;
-  reject: (err: unknown) => void;
-}[] = [];
+  resolve: (token: string) => void
+  reject: (err: unknown) => void
+}[] = []
 
 const processQueue = (error: unknown, token: string | null = null) => {
   failedQueue.forEach((prom) => {
     if (error) {
-      prom.reject(error);
+      prom.reject(error)
     } else if (token) {
-      prom.resolve(token);
+      prom.resolve(token)
     }
-  });
+  })
 
-  failedQueue = [];
-};
+  failedQueue = []
+}
 
 export const errorInterceptor = async (error: AxiosError) => {
-  const originalRequest = error.config as RetryRequestConfig | undefined;
+  const originalRequest = error.config as RetryRequestConfig | undefined
 
-  if (error.message === "Network Error" || !originalRequest) {
-    return Promise.reject(error);
+  if (error.message === 'Network Error' || !originalRequest) {
+    return Promise.reject(error)
   }
 
-  const requestUrl = originalRequest.url || "";
+  const requestUrl = originalRequest.url || ''
 
   const isAuthRoute =
     requestUrl.includes(URLS.auth.login) ||
-    requestUrl.includes(URLS.auth.refreshToken);
+    requestUrl.includes(URLS.auth.refreshToken)
 
   if (error.response?.status !== 401 || originalRequest._retry || isAuthRoute) {
-    return Promise.reject(error);
+    return Promise.reject(error)
   }
 
-  originalRequest._retry = true;
+  originalRequest._retry = true
 
   if (isRefreshing) {
     return new Promise<string>((resolve, reject) => {
-      failedQueue.push({ resolve, reject });
+      failedQueue.push({ resolve, reject })
     }).then((token) => {
-      originalRequest.headers.Authorization = `Bearer ${token}`;
-      return API(originalRequest);
-    });
+      originalRequest.headers.Authorization = `Bearer ${token}`
+      return API(originalRequest)
+    })
   }
 
-  isRefreshing = true;
+  isRefreshing = true
 
   try {
     const refreshResponse = await axios.post<{ accessToken: string }>(
@@ -65,34 +66,34 @@ export const errorInterceptor = async (error: AxiosError) => {
         timeout: 30_000,
         withCredentials: true,
       },
-    );
+    )
 
-    const { accessToken } = refreshResponse.data;
+    const { accessToken } = refreshResponse.data
 
     if (!accessToken) {
-      throw new Error("Refresh failed");
+      throw new Error('Refresh failed')
     }
 
-    useAuthStore.getState().setToken(accessToken);
+    useAuthStore.getState().setToken(accessToken)
 
-    API.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
+    API.defaults.headers.common.Authorization = `Bearer ${accessToken}`
 
-    processQueue(null, accessToken);
+    processQueue(null, accessToken)
 
-    originalRequest.headers.Authorization = `Bearer ${accessToken}`;
+    originalRequest.headers.Authorization = `Bearer ${accessToken}`
 
-    return API(originalRequest);
+    return API(originalRequest)
   } catch (refreshError) {
-    processQueue(refreshError);
+    processQueue(refreshError)
 
-    useAuthStore.getState().clearAuth();
+    useAuthStore.getState().clearAuth()
 
-    delete API.defaults.headers.common.Authorization;
+    delete API.defaults.headers.common.Authorization
 
-    window.location.href = ROUTES.SIGNIN;
+    window.location.href = ROUTES.SIGNIN
 
-    return Promise.reject(refreshError);
+    return Promise.reject(refreshError)
   } finally {
-    isRefreshing = false;
+    isRefreshing = false
   }
-};
+}

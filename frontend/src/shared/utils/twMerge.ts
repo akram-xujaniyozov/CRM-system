@@ -1,15 +1,13 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import { type ClassValue, clsx } from 'clsx'
 import { extendTailwindMerge } from 'tailwind-merge'
+
 import type { ColorShades, FontStyles } from '@/tokens'
 import { colorTokens, typographyTokens } from '@/tokens'
 
 export type FontSizeConverterOptions = { splitClassName: boolean }
 export const convertToGroupedFontSizes = (
   styles: FontStyles,
-  { splitClassName }: FontSizeConverterOptions = { splitClassName: true }
+  { splitClassName }: FontSizeConverterOptions = { splitClassName: true },
 ) => {
   const grouped: Record<string, string[]> = {}
 
@@ -34,7 +32,7 @@ const convertToGroupedColors = (colors: Record<string, ColorShades>) => {
     const className = `text-${colorName}`
 
     grouped[className] = Object.keys(shades).filter(
-      (shade) => !isNaN(Number(shade))
+      (shade) => !isNaN(Number(shade)),
     )
   })
 

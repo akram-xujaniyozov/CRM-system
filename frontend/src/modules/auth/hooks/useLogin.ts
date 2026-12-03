@@ -1,13 +1,14 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom'
 
-import type { LoginRequestDto, LoginResponseDto } from "../types/dto";
-import { URLS, ROUTES } from "@/shared/constants";
-import { useCreate, type ErrorResponseDto } from "@/shared/lib/api";
-import { useAuthStore } from "@/shared/store";
+import { URLS, ROUTES } from '@/shared/constants'
+import { useCreate, type ErrorResponseDto } from '@/shared/lib/api'
+import { useAuthStore } from '@/shared/store'
+
+import type { LoginRequestDto, LoginResponseDto } from '../types/dto'
 
 export const useLogin = () => {
-  const navigate = useNavigate();
-  const setAuth = useAuthStore((state) => state.setAuth);
+  const navigate = useNavigate()
+  const setAuth = useAuthStore((state) => state.setAuth)
 
   const {
     mutate: loginMutate,
@@ -15,20 +16,20 @@ export const useLogin = () => {
     error,
   } = useCreate<LoginRequestDto, LoginResponseDto, ErrorResponseDto>(
     URLS.auth.login,
-  );
+  )
 
-  const login = (data: LoginRequestDto) => {
+  const login: (data: LoginRequestDto) => void = (data) => {
     loginMutate(data, {
       onSuccess: ({ accessToken, user }) => {
-        setAuth(accessToken, user);
-        navigate(ROUTES.HOME, { replace: true });
+        setAuth(accessToken, user)
+        navigate(ROUTES.DASHBOARD, { replace: true })
       },
-    });
-  };
+    })
+  }
 
   return {
     login,
     isPending,
     error,
-  };
-};
+  }
+}

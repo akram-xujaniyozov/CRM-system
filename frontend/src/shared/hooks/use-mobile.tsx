@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import * as React from 'react'
 
 const MOBILE_BREAKPOINT = 768

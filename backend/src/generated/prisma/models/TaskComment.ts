@@ -28,7 +28,7 @@ export type TaskCommentMinAggregateOutputType = {
   id: string | null
   taskId: string | null
   userId: string | null
-  content: string | null
+  comment: string | null
   deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -38,7 +38,7 @@ export type TaskCommentMaxAggregateOutputType = {
   id: string | null
   taskId: string | null
   userId: string | null
-  content: string | null
+  comment: string | null
   deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -48,7 +48,7 @@ export type TaskCommentCountAggregateOutputType = {
   id: number
   taskId: number
   userId: number
-  content: number
+  comment: number
   deletedAt: number
   createdAt: number
   updatedAt: number
@@ -60,7 +60,7 @@ export type TaskCommentMinAggregateInputType = {
   id?: true
   taskId?: true
   userId?: true
-  content?: true
+  comment?: true
   deletedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -70,7 +70,7 @@ export type TaskCommentMaxAggregateInputType = {
   id?: true
   taskId?: true
   userId?: true
-  content?: true
+  comment?: true
   deletedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -80,7 +80,7 @@ export type TaskCommentCountAggregateInputType = {
   id?: true
   taskId?: true
   userId?: true
-  content?: true
+  comment?: true
   deletedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -163,7 +163,7 @@ export type TaskCommentGroupByOutputType = {
   id: string
   taskId: string
   userId: string
-  content: string
+  comment: string
   deletedAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -194,7 +194,7 @@ export type TaskCommentWhereInput = {
   id?: Prisma.UuidFilter<"TaskComment"> | string
   taskId?: Prisma.UuidFilter<"TaskComment"> | string
   userId?: Prisma.UuidFilter<"TaskComment"> | string
-  content?: Prisma.StringFilter<"TaskComment"> | string
+  comment?: Prisma.StringFilter<"TaskComment"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"TaskComment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TaskComment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TaskComment"> | Date | string
@@ -206,7 +206,7 @@ export type TaskCommentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   taskId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  content?: Prisma.SortOrder
+  comment?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -221,7 +221,7 @@ export type TaskCommentWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TaskCommentWhereInput | Prisma.TaskCommentWhereInput[]
   taskId?: Prisma.UuidFilter<"TaskComment"> | string
   userId?: Prisma.UuidFilter<"TaskComment"> | string
-  content?: Prisma.StringFilter<"TaskComment"> | string
+  comment?: Prisma.StringFilter<"TaskComment"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"TaskComment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TaskComment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TaskComment"> | Date | string
@@ -233,7 +233,7 @@ export type TaskCommentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   taskId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  content?: Prisma.SortOrder
+  comment?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -249,7 +249,7 @@ export type TaskCommentScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"TaskComment"> | string
   taskId?: Prisma.UuidWithAggregatesFilter<"TaskComment"> | string
   userId?: Prisma.UuidWithAggregatesFilter<"TaskComment"> | string
-  content?: Prisma.StringWithAggregatesFilter<"TaskComment"> | string
+  comment?: Prisma.StringWithAggregatesFilter<"TaskComment"> | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TaskComment"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TaskComment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TaskComment"> | Date | string
@@ -257,7 +257,7 @@ export type TaskCommentScalarWhereWithAggregatesInput = {
 
 export type TaskCommentCreateInput = {
   id?: string
-  content: string
+  comment: string
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -269,7 +269,7 @@ export type TaskCommentUncheckedCreateInput = {
   id?: string
   taskId: string
   userId: string
-  content: string
+  comment: string
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -277,7 +277,7 @@ export type TaskCommentUncheckedCreateInput = {
 
 export type TaskCommentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  content?: Prisma.StringFieldUpdateOperationsInput | string
+  comment?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -289,7 +289,7 @@ export type TaskCommentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  content?: Prisma.StringFieldUpdateOperationsInput | string
+  comment?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -299,7 +299,7 @@ export type TaskCommentCreateManyInput = {
   id?: string
   taskId: string
   userId: string
-  content: string
+  comment: string
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -307,7 +307,7 @@ export type TaskCommentCreateManyInput = {
 
 export type TaskCommentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  content?: Prisma.StringFieldUpdateOperationsInput | string
+  comment?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -317,7 +317,7 @@ export type TaskCommentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  content?: Prisma.StringFieldUpdateOperationsInput | string
+  comment?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -327,7 +327,7 @@ export type TaskCommentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   taskId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  content?: Prisma.SortOrder
+  comment?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -337,7 +337,7 @@ export type TaskCommentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   taskId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  content?: Prisma.SortOrder
+  comment?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -347,7 +347,7 @@ export type TaskCommentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   taskId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  content?: Prisma.SortOrder
+  comment?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -449,7 +449,7 @@ export type TaskCommentUncheckedUpdateManyWithoutUserNestedInput = {
 
 export type TaskCommentCreateWithoutTaskInput = {
   id?: string
-  content: string
+  comment: string
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -459,7 +459,7 @@ export type TaskCommentCreateWithoutTaskInput = {
 export type TaskCommentUncheckedCreateWithoutTaskInput = {
   id?: string
   userId: string
-  content: string
+  comment: string
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -498,7 +498,7 @@ export type TaskCommentScalarWhereInput = {
   id?: Prisma.UuidFilter<"TaskComment"> | string
   taskId?: Prisma.UuidFilter<"TaskComment"> | string
   userId?: Prisma.UuidFilter<"TaskComment"> | string
-  content?: Prisma.StringFilter<"TaskComment"> | string
+  comment?: Prisma.StringFilter<"TaskComment"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"TaskComment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TaskComment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TaskComment"> | Date | string
@@ -506,7 +506,7 @@ export type TaskCommentScalarWhereInput = {
 
 export type TaskCommentCreateWithoutUserInput = {
   id?: string
-  content: string
+  comment: string
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -516,7 +516,7 @@ export type TaskCommentCreateWithoutUserInput = {
 export type TaskCommentUncheckedCreateWithoutUserInput = {
   id?: string
   taskId: string
-  content: string
+  comment: string
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -551,7 +551,7 @@ export type TaskCommentUpdateManyWithWhereWithoutUserInput = {
 export type TaskCommentCreateManyTaskInput = {
   id?: string
   userId: string
-  content: string
+  comment: string
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -559,7 +559,7 @@ export type TaskCommentCreateManyTaskInput = {
 
 export type TaskCommentUpdateWithoutTaskInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  content?: Prisma.StringFieldUpdateOperationsInput | string
+  comment?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -569,7 +569,7 @@ export type TaskCommentUpdateWithoutTaskInput = {
 export type TaskCommentUncheckedUpdateWithoutTaskInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  content?: Prisma.StringFieldUpdateOperationsInput | string
+  comment?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -578,7 +578,7 @@ export type TaskCommentUncheckedUpdateWithoutTaskInput = {
 export type TaskCommentUncheckedUpdateManyWithoutTaskInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  content?: Prisma.StringFieldUpdateOperationsInput | string
+  comment?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -587,7 +587,7 @@ export type TaskCommentUncheckedUpdateManyWithoutTaskInput = {
 export type TaskCommentCreateManyUserInput = {
   id?: string
   taskId: string
-  content: string
+  comment: string
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -595,7 +595,7 @@ export type TaskCommentCreateManyUserInput = {
 
 export type TaskCommentUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  content?: Prisma.StringFieldUpdateOperationsInput | string
+  comment?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -605,7 +605,7 @@ export type TaskCommentUpdateWithoutUserInput = {
 export type TaskCommentUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskId?: Prisma.StringFieldUpdateOperationsInput | string
-  content?: Prisma.StringFieldUpdateOperationsInput | string
+  comment?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -614,7 +614,7 @@ export type TaskCommentUncheckedUpdateWithoutUserInput = {
 export type TaskCommentUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskId?: Prisma.StringFieldUpdateOperationsInput | string
-  content?: Prisma.StringFieldUpdateOperationsInput | string
+  comment?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -626,7 +626,7 @@ export type TaskCommentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   id?: boolean
   taskId?: boolean
   userId?: boolean
-  content?: boolean
+  comment?: boolean
   deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -638,7 +638,7 @@ export type TaskCommentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   id?: boolean
   taskId?: boolean
   userId?: boolean
-  content?: boolean
+  comment?: boolean
   deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -650,7 +650,7 @@ export type TaskCommentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   id?: boolean
   taskId?: boolean
   userId?: boolean
-  content?: boolean
+  comment?: boolean
   deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -662,13 +662,13 @@ export type TaskCommentSelectScalar = {
   id?: boolean
   taskId?: boolean
   userId?: boolean
-  content?: boolean
+  comment?: boolean
   deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TaskCommentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "taskId" | "userId" | "content" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["taskComment"]>
+export type TaskCommentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "taskId" | "userId" | "comment" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["taskComment"]>
 export type TaskCommentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   task?: boolean | Prisma.TaskDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -692,7 +692,7 @@ export type $TaskCommentPayload<ExtArgs extends runtime.Types.Extensions.Interna
     id: string
     taskId: string
     userId: string
-    content: string
+    comment: string
     deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -1124,7 +1124,7 @@ export interface TaskCommentFieldRefs {
   readonly id: Prisma.FieldRef<"TaskComment", 'String'>
   readonly taskId: Prisma.FieldRef<"TaskComment", 'String'>
   readonly userId: Prisma.FieldRef<"TaskComment", 'String'>
-  readonly content: Prisma.FieldRef<"TaskComment", 'String'>
+  readonly comment: Prisma.FieldRef<"TaskComment", 'String'>
   readonly deletedAt: Prisma.FieldRef<"TaskComment", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"TaskComment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TaskComment", 'DateTime'>

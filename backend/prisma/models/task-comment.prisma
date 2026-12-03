@@ -7,7 +7,7 @@ model TaskComment {
   userId String @map("user_id") @db.Uuid
   user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
 
-  content String @db.VarChar(2000)
+  comment String @db.VarChar(2000)
 
   deletedAt DateTime? @map("deleted_at") @db.Timestamptz(3)
   createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)

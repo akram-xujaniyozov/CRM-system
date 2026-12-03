@@ -19,6 +19,7 @@ import { UpdateUserDto } from './dto/update-user.dto.js';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../../common/guards/roles.guard.js';
 import { Roles } from '../../common/decorators/roles.decorator.js';
+import { ResetPasswordDto } from './dto/reset-password.dto.js';
 
 @Controller('users')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -84,7 +85,10 @@ export class UsersController {
   // POST /users/:id/reset-password
   @Post(':id/reset-password')
   @Roles('ADMIN')
-  resetPassword(@Param('id', ParseUUIDPipe) id: string) {
-    return this.usersService.resetPassword(id);
+  resetPassword(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: ResetPasswordDto,
+  ) {
+    return this.usersService.resetPassword(id, dto.password);
   }
 }

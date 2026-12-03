@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import type { ColorShades } from './types'
 
 export const colorTokens: Record<string, ColorShades> = {

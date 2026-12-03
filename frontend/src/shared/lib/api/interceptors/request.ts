@@ -1,7 +1,5 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import type { InternalAxiosRequestConfig } from 'axios'
+
 import { useAuthStore } from '@/shared/store'
 
 export const requestInterceptor = (config: InternalAxiosRequestConfig) => {

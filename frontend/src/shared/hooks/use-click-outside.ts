@@ -1,11 +1,8 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import { type RefObject, useEffect } from 'react'
 
 export const useClickOutside = (
   ref: RefObject<HTMLElement | null>,
-  onClose: () => void
+  onClose: () => void,
 ): void => {
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

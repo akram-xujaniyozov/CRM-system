@@ -1,8 +1,6 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import type { Config } from 'tailwindcss'
 import tailwindCssAnimate from 'tailwindcss-animate'
+
 import type { TextStyle } from './src/tokens'
 import { colorTokens, typographyTokens } from './src/tokens'
 
@@ -14,11 +12,11 @@ const dynamicColors: Record<string, string | Record<string, string>> =
       acc[color] = colorTokens[color as keyof typeof colorTokens]
       return acc
     },
-    {} as Record<string, string | Record<string, string>>
+    {} as Record<string, string | Record<string, string>>,
   )
 
 const generateDynamicFontSizes = <T extends Record<string, TextStyle>>(
-  styles: T
+  styles: T,
 ) =>
   (Object.keys(styles) as (keyof T)[]).reduce(
     (acc, key) => {
@@ -31,18 +29,18 @@ const generateDynamicFontSizes = <T extends Record<string, TextStyle>>(
       ]
       return acc
     },
-    {} as Record<string, [string, { fontWeight: number; lineHeight: string }]>
+    {} as Record<string, [string, { fontWeight: number; lineHeight: string }]>,
   )
 
 const generateFlatFontSizes = <T extends Record<string, TextStyle>>(
-  styles: T
+  styles: T,
 ) =>
   (Object.keys(styles) as (keyof T)[]).reduce(
     (acc, key) => {
       acc[key as string] = [styles[key].fontSize, styles[key].lineHeight]
       return acc
     },
-    {} as Record<string, [string, string]>
+    {} as Record<string, [string, string]>,
   )
 
 export default {

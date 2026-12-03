@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import type { KeyLocalStorage } from '@/shared/types'
 
 export const getLocalstorage = (key: KeyLocalStorage): string | null => {

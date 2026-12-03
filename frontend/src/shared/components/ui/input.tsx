@@ -1,7 +1,5 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import * as React from 'react'
+
 import { cn } from '@/shared/utils/index'
 
 const Input = React.forwardRef<
@@ -17,7 +15,7 @@ const Input = React.forwardRef<
           'border-red-40 focus-visible:ring-red-40 dark:border-red-30 dark:focus-visible:ring-red-30',
         status === 'success' &&
           'border-green-40 focus-visible:ring-green-40 dark:border-green-30 dark:focus-visible:ring-green-30',
-        className
+        className,
       )}
       ref={ref}
       {...props}

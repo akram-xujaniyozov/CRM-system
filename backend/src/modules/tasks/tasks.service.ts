@@ -38,13 +38,12 @@ export class TasksService {
   }
 
   private isOverdue(task: { dueDate: Date; status: TaskStatus }) {
-    const isActive =
-      task.status === TaskStatus.NEW || task.status === TaskStatus.IN_PROGRESS;
-
-    return task.dueDate < this.getTodayStart() && isActive;
+    return (
+      task.dueDate < this.getTodayStart() &&
+      (task.status === TaskStatus.NEW || task.status === TaskStatus.IN_PROGRESS)
+    );
   }
 
-  // Har bir role uchun task access filter.
   private getAccessWhere(user: CurrentUser) {
     if (user.role === Role.ADMIN) {
       return {};
@@ -63,7 +62,6 @@ export class TasksService {
     };
   }
 
-  // Task mavjudligi va user unga kira olishini tekshiradi.
   async findAccessibleTask(id: string, user: CurrentUser) {
     const task = await this.prisma.task.findFirst({
       where: {

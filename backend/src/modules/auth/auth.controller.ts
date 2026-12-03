@@ -94,14 +94,22 @@ export class AuthController {
 
   @Post('change-password')
   @UseGuards(JwtAuthGuard)
-  changePassword(
+  async changePassword(
     @Req() request: AuthenticatedRequest,
     @Body() dto: ChangePasswordDto,
+    @Res({ passthrough: true }) response: Response,
   ) {
-    return this.authService.changePassword(
+    const result = await this.authService.changePassword(
       request.user.id,
       dto.currentPassword,
       dto.newPassword,
     );
+
+    this.setRefreshCookie(response, result.refreshToken);
+
+    return {
+      message: result.message,
+      accessToken: result.accessToken,
+    };
   }
 }

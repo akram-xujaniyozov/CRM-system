@@ -1,12 +1,5 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
+import { User, LogOut } from 'lucide-react'
 
-import { User, LogOut } from "lucide-react";
-import { sidebarGroupTokens as tokens } from "./SidebarGroup.tokens";
-import type { SidebarGroupProps } from "./SidebarGroup.types";
-import { NavButton } from "../../ui/navbutton";
-import { AvatarGroup } from "../AvatarGroup";
-import { Dropdown } from "../Dropdown";
 import {
   Sidebar as RootSidebar,
   SidebarContent,
@@ -19,22 +12,38 @@ import {
   Button,
   Typography,
   Headline,
-} from "@/shared/components/ui";
-import { cn } from "@/shared/utils";
+} from '@/shared/components/ui'
+import { cn, getInitials } from '@/shared/utils'
+
+import { sidebarGroupTokens as tokens } from './SidebarGroup.tokens'
+import type { SidebarGroupProps } from './SidebarGroup.types'
+import { NavButton } from '../../ui/navbutton'
+import { AvatarGroup } from '../AvatarGroup'
+import { Dropdown } from '../Dropdown'
 
 export const SidebarGroup = ({
   sidebarTitle,
   items,
   isCollapse,
+  profileFullName,
+  profileRole,
   onLogout,
   onNavigateProfile,
+  headerAction,
 }: SidebarGroupProps) => {
   return (
     <RootSidebar className={tokens.root}>
       <SidebarHeader className={tokens.header}>
-        <Headline variant="h5">{sidebarTitle}</Headline>
+        <Headline
+          variant="h5"
+          className={cn(tokens.title, isCollapse && tokens.titleCollapsed)}
+        >
+          {sidebarTitle}
+        </Headline>
+        {!isCollapse && headerAction}
       </SidebarHeader>
       <Separator />
+
       <SidebarContent className={tokens.content}>
         <SidebarGroupComponent>
           <SidebarMenu className={tokens.menu}>
@@ -58,7 +67,7 @@ export const SidebarGroup = ({
               )}
             >
               <AvatarGroup
-                fallback="SA"
+                fallback={getInitials(profileFullName)}
                 classNames={{
                   fallback: tokens.avatarFallback,
                 }}
@@ -70,14 +79,14 @@ export const SidebarGroup = ({
                     weight="font-medium"
                     className={tokens.userName}
                   >
-                    Sardor Aliyev
+                    {profileFullName}
                   </Typography>
                   <Typography
                     variant="span"
                     weight="font-light"
                     className={tokens.userRole}
                   >
-                    Administrator
+                    {profileRole}
                   </Typography>
                 </div>
               )}
@@ -87,13 +96,13 @@ export const SidebarGroup = ({
             {
               items: [
                 {
-                  label: "Mening Profilim",
+                  label: 'Mening Profilim',
                   icon: <User />,
                   className: tokens.menuItemLabel,
                   onClick: onNavigateProfile,
                 },
                 {
-                  label: "Tizimdan chiqish",
+                  label: 'Tizimdan chiqish',
                   icon: <LogOut className={tokens.logoutIcon} />,
                   className: tokens.logoutLabel,
                   onClick: onLogout,
@@ -105,5 +114,5 @@ export const SidebarGroup = ({
         />
       </SidebarFooter>
     </RootSidebar>
-  );
-};
+  )
+}

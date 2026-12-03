@@ -1,33 +1,25 @@
 {
-	"compilerOptions": {
-		"target": "ESNext",
-		"lib": ["ES2020", "DOM", "DOM.Iterable"],
-		"module": "ESNext",
-		"moduleResolution": "bundler",
-		"skipLibCheck": true,
-		"resolveJsonModule": true,
-		"allowImportingTsExtensions": true,
-		"noEmit": true,
-		"useDefineForClassFields": true,
-		"isolatedModules": false,
-		"jsx": "react-jsx",
-		"strict": true,
-		"strictNullChecks": true,
-		"noUnusedLocals": true,
-		"noUnusedParameters": true,
-		"esModuleInterop": true,
-		"noFallthroughCasesInSwitch": true,
-		"forceConsistentCasingInFileNames": true,
-		"paths": {
-      "@/*": ["./src/*"],
-		},
-		"types": ["node", "vitest/globals"]
-	},
-	"include": [
-    "@types/**/*",
-    "src/**/*",
-    "setupTests.ts",
-    "vite.config.ts"
-	],
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "useDefineForClassFields": true,
+    "paths": { "@/*": ["./src/*"] },
+    "types": ["node", "vite/client", "vitest/globals"]
+  },
+  "include": ["@types/**/*", "src/**/*", "setupTests.ts", "vite.config.ts"],
   "exclude": ["node_modules", "dist"]
 }

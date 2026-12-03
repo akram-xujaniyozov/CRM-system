@@ -1,36 +1,36 @@
 export const URLS = {
   auth: {
-    login: "/auth/login",
-    logout: "/auth/logout",
-    refreshToken: "/auth/refresh",
-    me: "/auth/me",
-    changePassword: "/auth/change-password",
+    login: '/auth/login',
+    logout: '/auth/logout',
+    refreshToken: '/auth/refresh',
+    me: '/auth/me',
+    changePassword: '/auth/change-password',
   },
 
   users: {
-    getAll: "/users",
+    getAll: '/users',
     getOne: (id: string) => `/users/${id}`,
-    create: "/users",
+    create: '/users',
     update: (id: string) => `/users/${id}`,
     activate: (id: string) => `/users/${id}/activate`,
     deactivate: (id: string) => `/users/${id}/deactivate`,
     resetPassword: (id: string) => `/users/${id}/reset-password`,
-    assignable: "/users/assignable",
+    assignable: '/users/assignable',
   },
 
   clients: {
-    getAll: "/clients",
+    getAll: '/clients',
     getOne: (id: string) => `/clients/${id}`,
-    create: "/clients",
+    create: '/clients',
     update: (id: string) => `/clients/${id}`,
     delete: (id: string) => `/clients/${id}`,
     restore: (id: string) => `/clients/${id}/restore`,
   },
 
   tasks: {
-    getAll: "/tasks",
+    getAll: '/tasks',
     getOne: (id: string) => `/tasks/${id}`,
-    create: "/tasks",
+    create: '/tasks',
     update: (id: string) => `/tasks/${id}`,
     delete: (id: string) => `/tasks/${id}`,
     assign: (id: string) => `/tasks/${id}/assign`,
@@ -46,7 +46,7 @@ export const URLS = {
   },
 
   dashboard: {
-    summary: "/dashboard/summary",
-    tasks: "/dashboard/tasks",
+    summary: '/dashboard/summary',
+    tasks: '/dashboard/tasks',
   },
-} as const;
+} as const

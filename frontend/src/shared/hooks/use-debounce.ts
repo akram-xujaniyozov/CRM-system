@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import { useEffect, useState } from 'react'
 
 export const useDebounce = <T>(value: T, delay: number): T => {

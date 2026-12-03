@@ -1,8 +1,6 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
+
 import type { SidebarState } from './types'
 
 export const useSidebarStore = create<SidebarState>()(
@@ -20,6 +18,6 @@ export const useSidebarStore = create<SidebarState>()(
       partialize: (state) => ({
         isExtended: state.isExtended,
       }),
-    }
-  )
+    },
+  ),
 )

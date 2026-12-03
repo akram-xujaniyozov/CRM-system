@@ -1,7 +1,5 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 import { NavLink, useSearchParams } from 'react-router-dom'
+
 import { cn } from '@/shared/utils'
 
 type NavButtonProps = {
@@ -32,7 +30,7 @@ export const NavButton = ({
             isActive
               ? 'bg-green-50 text-neutral-10 dark:bg-dark-30 dark:text-dark-90'
               : 'text-neutral-70 dark:text-dark-70',
-            isCollapse && 'justify-center'
+            isCollapse && 'justify-center',
           )}
         >
           {icon}

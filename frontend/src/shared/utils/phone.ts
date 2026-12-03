@@ -1,6 +1,3 @@
-/* Copyright © Matbaa Paper:
-   This deliverable is considered Developed Content. */
-
 export function formatPhoneNumber(phone: string | null | undefined): string {
   if (!phone) return ''
   const digits = phone.replace(/\D/g, '').replace(/^998/, '').slice(0, 9)
