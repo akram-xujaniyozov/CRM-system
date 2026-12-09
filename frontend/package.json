@@ -41,11 +41,7 @@
     "@tanstack/react-table": "^8.20.6",
     "axios": "^1.12.2",
     "class-variance-authority": "^0.7.1",
-<<<<<<< HEAD
     "clsx": "^2.1.1",
-=======
-    "clsx": "^2.1.0",
->>>>>>> main
     "date-fns": "^4.1.0",
     "embla-carousel-react": "^8.5.2",
     "lucide-react": "^1.24.0",
